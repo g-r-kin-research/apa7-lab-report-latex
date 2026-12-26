@@ -1,0 +1,242 @@
+% APA 7th Edition Lab Report Template in LaTeX
+% Author: @g-r-kin-research (2026)
+% Note: Developed with AI assistance for LaTeX/pgfplots syntax, comments, and placeholder text.
+
+\documentclass[12pt, letterpaper]{article}
+
+% ==========================================================
+% DO NOT EDIT ABOVE \begin{document} (Packages & APA 7 Setup)
+% ==========================================================
+
+% Page setup & APA 7 top-right page numbering
+\usepackage[margin=1in, headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{indentfirst} % Indents the first paragraph after every heading (APA 7 rule)
+\usepackage{siunitx}     % Proper formatting for scientific units (e.g., \SI{37}{\degreeCelsius})
+\usepackage{float}       % Allows [H] to lock tables and figures in place
+\usepackage{booktabs}    % Clean, professional horizontal lines for APA 7 tables
+\usepackage{graphicx}    % For inserting graphs/figures
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Font (Times New Roman clone)
+\usepackage{newtxtext,newtxmath}
+
+% Clickable hyperlinks, PDF document metadata, and matching body font for URLs
+\usepackage[
+    colorlinks=true, 
+    linkcolor=black, 
+    urlcolor=black,
+    citecolor=black,
+    pdftitle={APA 7 Lab Report Template}, 
+    pdfauthor={g-r-kin-research}
+]{hyperref}
+\urlstyle{same}
+
+% Configure APA 7 header: blank left/center, page number in top-right
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt} % Removes the horizontal line under the header
+
+% Ensure the title page also uses the top-right page number style
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% APA 7 formatting rules: double-spaced, 0.5-inch first-line indent, left-aligned
+\doublespacing
+\raggedright
+\setlength{\parindent}{0.5in}
+
+
+% ==========================================================
+
+\begin{document}
+
+% --- 1. TITLE PAGE ---
+\begin{center}
+    \vspace*{2.5in} % Positions title block in upper-middle of page
+    \textbf{Your Paper Title Here} \\
+    \vspace{1em}
+    Your Name \\
+    Department Name, University Name \\
+    Course Code: Course Name \\
+    Instructor Name \\
+    Date
+\end{center}
+
+\newpage
+
+% --- 2. ABSTRACT (Page 2 — Delete this page if your instructor does not require an Abstract) ---
+\begin{center}
+    \textbf{Abstract}
+\end{center}
+
+\noindent Write a single, unindented paragraph (150--250 words) summarizing the entire lab report. Open with 1--2 sentences stating the research problem and objective, followed by 1--2 sentences describing your participants/samples and experimental method. Next, summarize your key quantitative/numeric findings (including means and key statistical results), and conclude with 1 sentence stating your main takeaway and connection.
+
+\newpage
+
+% --- 3. INTRODUCTION (APA 7 repeats your bold, centered Paper Title instead of "Introduction") ---
+\begin{center}
+    \textbf{Your Paper Title Here}
+\end{center}
+
+Introduce the broader scientific or clinical context of your experiment and explain why this topic matters. Summarize relevant background literature using in-text citations (e.g., Smith \& Lee, 2024) to establish what is currently known and highlight the specific gap your experiment addresses.
+
+Conclude the introduction by stating the specific purpose of your study and your testable hypothesis. For example: 
+
+``\textbf{Hypothesis:} Increasing temperature up to \SI{37}{\degreeCelsius} will increase enzymatic reaction rate, after which denaturation will rapidly decrease activity."
+
+% --- 4. METHOD ---
+\begin{center}
+    \textbf{Method}
+\end{center}
+
+\noindent \textbf{Participants} % APA 7 Level 2 Heading: Flush left, bold
+
+Describe your participants, sample size ($N$), or biological specimens here, including relevant demographics or inclusion/exclusion criteria.
+
+\vspace{1em}
+\noindent \textbf{Apparatus and Materials}
+
+List the key equipment, software, or reagents used in past tense (or use bullet points if preferred by your instructor):
+\begin{itemize}
+    \item Hydrogen peroxide (H\textsubscript{2}O\textsubscript{2} / 3\% solution)
+    \item Standardized catalase extract maintained at \SI{4}{\degreeCelsius} prior to assay
+    \item Digital stopwatch and graduated cylinder
+\end{itemize}
+
+\noindent \textbf{Procedure}
+
+Describe your experimental steps chronologically in past tense so another student could replicate your exact procedure.
+
+%\vspace{1em}
+\newpage
+
+%--- 5. RESULTS ---
+\begin{center}
+    \textbf{Results}
+\end{center}
+
+Summarize your key quantitative findings objectively \textbf{without} interpreting why they occurred yet. Report descriptive statistics such as means ($M$) and standard deviations ($SD$), and reference every table or figure directly in the text (e.g., As shown in Table~1, reaction rate peaked at \SI{37}{\degreeCelsius}).
+
+\vspace{1em}
+\begin{table}[H]
+    \noindent \textbf{Table 1} \\
+    \textit{Mean Oxygen Evolution Rate Across Incubation Temperatures} \hfill
+    \vspace{0.5em}
+    %\caption{Mean oxygen evolution rate across incubation temperatures ($n = 3$ trials).}
+    \label{tab:results}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{Temperature (\si{\degreeCelsius})} & \textbf{Mean Rate (mL/min)} & \textbf{Standard Deviation} \\
+        \midrule
+        10 & 1.4 & 0.6 \\
+        25 & 3.8 & 0.4 \\
+        37 & 6.2 & 0.3 \\
+        60 & 0.5 & 0.3 \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{0.5em}
+    \noindent \textit{Note.} Values represent mean oxygen evolution across $n = 3$ trials.
+\end{table}
+
+\vspace{1em}
+\begin{figure}[H]
+    \noindent \textbf{Figure 1} \\
+    \noindent \textit{Mean Oxygen Evolution Rate Across Incubation Temperatures}
+    
+    \vspace{0.5em}
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.75\textwidth,
+            height=5.5cm,
+            xlabel={Temperature (\si{\degreeCelsius})},
+            ylabel={Mean Rate (mL/min)},
+            xmin=0, xmax=70,
+            ymin=0, ymax=7.5,
+            xtick={10, 25, 37, 60},
+            ytick={0, 2, 4, 6},
+            axis lines=left,
+            tick align=outside,
+            enlargelimits=false,
+            every axis label/.append style={font=\small},
+            tick label style={font=\small}
+        ]
+        \addplot+[
+            only marks=false,
+            mark=*,
+            mark options={fill=black},
+            color=black,
+            thick,
+            error bars/.cd,
+            y dir=both,
+            y explicit
+        ] coordinates {
+            (10, 1.4) +- (0, 0.6)
+            (25, 3.8) +- (0, 0.4)
+            (37, 6.2) +- (0, 0.3)
+            (60, 0.5) +- (0, 0.3)
+        };
+        \end{axis}
+    \end{tikzpicture}
+
+    \vspace{0.5em}
+    \noindent \textit{Note.} Error bars represent $\pm 1\ SD$ across $n = 3$ trials. % Students can edit the coordinates above to plot their own data or replace this block with \texttt{\textbackslash includegraphics\{your\_graph.png\}}.
+\end{figure}
+
+\newpage
+
+% --- 6. DISCUSSION ---
+\begin{center}
+    \textbf{Discussion}
+\end{center}
+
+Open by stating clearly whether your data supported or contradicted your hypothesis. Compare your results to the published studies cited in your introduction and explain the biological or physiological mechanism behind what you observed.
+
+Identify two realistic sources of experimental error or methodological limitations (avoid vague phrases like ``human error'') and propose specific improvements for future experiments. Conclude with a brief wrap-up sentence summarizing the broader significance of your findings.
+
+% --- 7. REFERENCES (Starts on a brand new page) ---
+\newpage
+
+\begin{center}
+    \textbf{References}
+\end{center}
+
+% APA 7 Hanging Indent Block (0.5 in indent on lines 2+, double-spaced, alphabetical order)
+\begingroup
+    \setlength{\parindent}{-0.5in}
+    \setlength{\leftskip}{0.5in}
+    \setlength{\parskip}{0pt}
+
+    Davis, M. R., \& Patel, S. K. (2025). \textit{Principles of introductory biochemistry}. Academic Press.
+
+    Smith, J. R., \& Lee, K. M. (2024). Effects of caffeine on visual reaction time in undergraduate students. \textit{Journal of Applied Physiology}, \textit{136}(4), 812--820. \url{https://doi.org/10.1152/japplphysiol.00123.2024}
+
+\endgroup
+
+% --- 8. APPENDIX (Optional — Starts on a brand new page after References) ---
+\newpage
+
+\begin{center}
+    \textbf{Appendix A} \\
+    \textbf{Raw Experimental Data and Sample Calculations}
+\end{center}
+
+Include any supplementary raw trial measurements or step-by-step sample calculations here (e.g., converting raw oxygen volume in mL to reaction rate in mL/min). Notice that paragraphs here automatically keep the standard 0.5-inch first-line indent and double-spacing.
+
+\newpage
+
+\begin{center}
+    \textbf{Appendix B} \\
+    \textbf{Standardized Laboratory Protocol and Calibration Checklist}
+\end{center}
+
+Use a second appendix for supplementary materials such as participant screening questionnaires, instrument calibration logs, or detailed reagent preparation steps. In APA 7, remember to cite each appendix in your main body text (e.g., see Appendix A for raw trial data; see Appendix B for calibration details).
+
+\end{document}
